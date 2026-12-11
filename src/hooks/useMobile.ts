@@ -1,0 +1,22 @@
+import { useEffect, useState } from "react";
+
+export const useMobile = () => {
+    const [isMobile, setIsMobile] = useState(window.innerWidth < 750);
+    
+    useEffect(() => {
+        const handleResize = () => {
+            const newWindowWidth = window.innerWidth;
+            setIsMobile(newWindowWidth < 750);
+        };
+
+        window.addEventListener("resize", handleResize);
+
+        return () => {
+            window.removeEventListener("resize", handleResize);
+        };
+    }, []);
+
+    return {isMobile};
+
+}
+

@@ -1,0 +1,27 @@
+.requests-table {
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-bg-card);
+
+    .ant-table-title {
+        padding: 18px 20px;
+        color: var(--color-text-primary);
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+    .ant-table-thead > tr > th {
+        color: var(--color-text-primary);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .ant-table-tbody > tr > td {
+        white-space: nowrap;
+    }
+
+    .ant-empty-description {
+        color: var(--color-text-secondary);
+    }
+}

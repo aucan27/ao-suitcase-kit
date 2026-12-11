@@ -1,0 +1,72 @@
+@use './forms';
+
+// Paleta alineada con los tokens por defecto de antd para que la app se vea
+// igual que el resto de apps de Balfour (powers-ui) y que los componentes
+// propios combinen con los de antd.
+:root {
+  // Tipografía: la misma pila de fuentes que usa antd por defecto
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  // Backgrounds
+  --color-bg-layout: #f5f5f5;
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #fafafa;
+  --color-bg-card: #ffffff;
+  --color-bg-icon: #e6f4ff;
+  --color-bg-hover: rgba(0, 0, 0, 0.04);
+
+  // Borders
+  --color-border: #f0f0f0;
+  --color-border-strong: #d9d9d9;
+
+  // Text
+  --color-text-primary: rgba(0, 0, 0, 0.88);
+  --color-text-secondary: rgba(0, 0, 0, 0.65);
+  --color-text-inverse: #ffffff;
+
+  // Brand / accent (colorPrimary de antd)
+  --color-accent: #1677ff;
+  --color-accent-hover: #4096ff;
+
+  // Shadows
+  --shadow-color: rgba(0, 0, 0, 0.06);
+  --shadow-color-strong: rgba(0, 0, 0, 0.4);
+
+  // Navigation (header): el mismo navy del Layout.Header/sidebar de antd, para el logo blanco de Balfour
+  --color-nav-bg: #001529;
+  --color-nav-text: #ffffff;
+  --color-nav-border: rgba(255, 255, 255, 0.12);
+  --color-nav-hover: rgba(255, 255, 255, 0.1);
+}
+
+html.dark {
+  --color-bg-layout: #000000;
+  --color-bg-primary: #141414;
+  --color-bg-secondary: #1d1d1d;
+  --color-bg-card: #1f1f1f;
+  --color-bg-icon: #111a2c;
+  --color-bg-hover: rgba(255, 255, 255, 0.08);
+
+  --color-border: #303030;
+  --color-border-strong: #424242;
+
+  --color-text-primary: rgba(255, 255, 255, 0.85);
+  --color-text-secondary: rgba(255, 255, 255, 0.65);
+  --color-text-inverse: #ffffff;
+
+  --color-accent: #1668dc;
+  --color-accent-hover: #3c89e8;
+
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --shadow-color-strong: rgba(0, 0, 0, 0.6);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-layout);
+  color: var(--color-text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  box-sizing: border-box;
+}

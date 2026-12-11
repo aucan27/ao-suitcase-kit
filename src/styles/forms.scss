@@ -1,0 +1,104 @@
+@use './variables.scss' as var;
+
+.form-field-label {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-input-textarea,
+.ant-picker,
+.ant-select-selector {
+  border-color: #000 !important;
+}
+
+.ant-input:hover,
+.ant-input-affix-wrapper:hover,
+.ant-picker:hover,
+.ant-select:not(.ant-select-disabled):hover .ant-select-selector {
+  border-color: #000 !important;
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-picker-focused,
+.ant-select-focused .ant-select-selector {
+  border-color: var(--color-accent) !important;
+}
+
+.ant-form-item-has-error .ant-input,
+.ant-form-item-has-error .ant-input-affix-wrapper,
+.ant-form-item-has-error .ant-picker,
+.ant-form-item-has-error .ant-select-selector {
+  border-color: #ff4d4f !important;
+}
+
+// Utilidades de layout de los formularios (filas en grid y columnas). Antes vivían en el SCSS del paso 1
+// y los demás formularios funcionaban solo porque ese archivo ya estaba cargado.
+.form-content {
+  display: flex;
+  flex-direction: column;
+  gap: var.px-to-vw(24);
+
+  @include var.adapted-mobile-content {
+    gap: var.px-to-vw(16, 2);
+  }
+}
+
+.form-row {
+  display: grid;
+  gap: var.px-to-vw(20);
+
+  @include var.adapted-mobile-content {
+    gap: var.px-to-vw(12, 2);
+  }
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+
+  @include var.adapted-content-xl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include var.adapted-mobile-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+
+  @include var.adapted-content-xl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include var.adapted-mobile-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.grid-5 {
+  grid-template-columns: repeat(5, 1fr);
+
+  @include var.adapted-content-xl {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include var.adapted-mobile-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+.span-2 {
+  grid-column: span 2;
+
+  @include var.adapted-content-xl {
+    grid-column: span 2;
+  }
+
+  @include var.adapted-mobile-content {
+    grid-column: span 1;
+  }
+}

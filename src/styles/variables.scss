@@ -1,0 +1,63 @@
+@use 'sass:math';
+
+@mixin apadted-content {
+    @media (max-width: 1700px) {
+        @content;
+    }
+}
+
+@mixin adapted-mobile-content {
+    @media (max-width: 750px) {
+        @content;
+    }
+}
+
+@mixin adapted-content-xl {
+    @media (max-width: 1024px) {
+        @content;
+    }
+}
+
+@mixin adapted-content-web {
+    @media (min-width: 750px) and (max-width: 1024px) {
+        @content;
+    }
+}
+
+$screenToXD_web: 1920;
+$screenToXD_mobile: 393;
+
+// Proporción mínima del valor de diseño: evita que espaciados y bordes queden
+// diminutos en laptops (1366/1536px) mientras antd mantiene sus tamaños fijos.
+$fluidMinRatio: 0.75;
+
+// Escala con el ancho de la ventana (base XD) pero acotado entre el 75% y el
+// 100% del valor de diseño, para no encoger en laptops ni inflar en monitores grandes.
+@function px-to-vw($px, $type: 1){
+    $base: null;
+    @if $type == 1 {
+        $base: $screenToXD_web;
+    } @else if $type == 2 {
+        $base: $screenToXD_mobile;
+    } @else {
+        @return null;
+    }
+
+    @if $px == 0 {
+        @return 0;
+    }
+
+    $fluid: math.div($px, $base) * 100vw;
+    $design: $px * 1px;
+    $reduced: $px * $fluidMinRatio * 1px;
+
+    @if $px < 0 {
+        @return clamp($design, $fluid, $reduced);
+    }
+    @return clamp($reduced, $fluid, $design);
+}
+
+// Tamaños de fuente: fijos en rem (respetan el zoom del navegador y no dependen del ancho)
+@function px-to-rem($px){
+    @return math.div($px, 16) * 1rem;
+}

@@ -1,0 +1,130 @@
+@use '../../../styles/variables.scss' as var;
+@use '../../../styles/fonts.scss' as font;
+
+.input-group,
+.input-row {
+  display: flex;
+  flex-direction: column;
+  gap: var.px-to-vw(6);
+  width: 100%;        
+  min-width: 0;         
+  box-sizing: border-box; 
+
+  @include var.adapted-mobile-content {
+    gap: var.px-to-vw(4, 2);
+  }
+
+  label {
+    @include font.family-Nova-Semibold;
+    font-size: var.px-to-rem(15);
+    color: var(--color-text-primary);
+
+    @include var.adapted-mobile-content {
+      font-size: var.px-to-rem(14);
+    }
+  }
+
+  input,
+  textarea,
+  select {
+    @include font.family-Nova-Regular;
+    box-sizing: border-box; 
+    width: 100%;
+    max-width: 100%;       
+    padding: var.px-to-vw(10) var.px-to-vw(14);
+    border: var.px-to-vw(1) solid var(--color-border);
+    border-radius: var.px-to-vw(8);
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    font-size: var.px-to-rem(15);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease, color 0.3s ease;
+
+    @include var.adapted-mobile-content {
+      padding: var.px-to-vw(10, 2) var.px-to-vw(12, 2);
+      border-radius: var.px-to-vw(6, 2);
+      font-size: var.px-to-rem(14);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 var.px-to-vw(3) rgba(79, 70, 229, 0.15);
+    }
+
+    &.error-input {
+      border-color: #ef4444;
+
+      &:focus {
+        box-shadow: 0 0 0 var.px-to-vw(3) rgba(239, 68, 68, 0.15);
+      }
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: var.px-to-vw(80);
+
+    @include var.adapted-mobile-content {
+      min-height: var.px-to-vw(70, 2);
+    }
+  }
+}
+
+// Input con un botón de icono superpuesto a la derecha
+.input-with-action {
+  position: relative;
+
+  input {
+    padding-right: var.px-to-vw(44);
+
+    @include var.adapted-mobile-content {
+      padding-right: var.px-to-vw(40, 2);
+    }
+  }
+
+  .input-action-btn {
+    position: absolute;
+    top: 50%;
+    right: var.px-to-vw(6);
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var.px-to-vw(6);
+    border: none;
+    border-radius: var.px-to-vw(6);
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: var(--color-bg-hover);
+      color: var(--color-accent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 1px;
+    }
+  }
+}
+
+.error-message,
+.input-hint {
+  @include font.family-Nova-Regular;
+  font-size: var.px-to-rem(12);
+  margin-top: var.px-to-vw(2);
+
+  @include var.adapted-mobile-content {
+    font-size: var.px-to-rem(11);
+  }
+}
+
+.error-message {
+  color: #ef4444;
+}
+
+.input-hint {
+  color: var(--color-text-secondary);
+}
