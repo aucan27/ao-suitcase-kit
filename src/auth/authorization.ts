@@ -1,6 +1,6 @@
 import type { UserRole } from '../types/auth';
 
-export type AuthorizationPermission = 'create' | 'read' | 'update' | 'delete';
+export type AuthorizationPermission = 'create' | 'read' | 'update' | 'delete' | 'manage';
 
 export interface AuthorizationUser {
   id: number;

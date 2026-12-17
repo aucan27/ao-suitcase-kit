@@ -8,6 +8,7 @@ import { useTheme } from './context/ThemeContextStore';
 import { BrandLogo } from './components/atoms/BrandLogo/BrandLogo';
 import { appRoutes } from './routes/appRoutes';
 import { paths } from './routes/paths';
+import { canAccess } from './auth/authorization';
 import { useAppDispatch, useAppSelector } from './state/hooks';
 import { logout, restoreSession, selectAuthUser } from './state/slices/authSlice';
 import { ActionButton } from './components/atoms/ActionButton/ActionButton';
@@ -15,13 +16,16 @@ import { LogIn, LogOut } from 'lucide-react';
 
 type MenuItem = GetProp<MenuProps, 'items'>[number];
 
-const sideBarItems: MenuItem[] = appRoutes.flatMap(({ path, menu }) =>
-  menu ? [{ key: path, icon: menu.icon, label: <Link to={path}>{menu.label}</Link> }] : [],
-);
-
-const desktopMenuItems = appRoutes.flatMap(({ path, menu }) =>
-  menu && path !== paths.login ? [{ key: path, icon: menu.icon, label: <Link to={path}>{menu.label}</Link> }] : [],
-);
+const buildMenuItems = (
+  user: ReturnType<typeof selectAuthUser>,
+  { excludeLogin = false }: { excludeLogin?: boolean } = {},
+): MenuItem[] =>
+  appRoutes.flatMap(({ path, menu, permission }) => {
+    if (!menu) return [];
+    if (excludeLogin && path === paths.login) return [];
+    if (permission && !canAccess(user, { permission })) return [];
+    return [{ key: path, icon: menu.icon, label: <Link to={path}>{menu.label}</Link> }];
+  });
 
 // Resalta el módulo activo también en sus subrutas (/orders/15 → Orders)
 const getSelectedMenuKeys = (pathname: string): string[] => {
@@ -37,11 +41,8 @@ const AppContent = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const user = useAppSelector(selectAuthUser);
-  const visibleSideBarItems = sideBarItems.filter(
-    item =>
-      item && typeof item === 'object' && 'key' in item && (item.key !== paths.profile || user?.role === 'SUPER_USER'),
-  );
-  const visibleMenuItems = desktopMenuItems.filter(item => item.key !== paths.profile || user?.role === 'SUPER_USER');
+  const visibleSideBarItems = buildMenuItems(user);
+  const visibleMenuItems = buildMenuItems(user, { excludeLogin: true });
 
   useEffect(() => {
     dispatch(restoreSession());

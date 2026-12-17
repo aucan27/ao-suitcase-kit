@@ -27,6 +27,7 @@ import { selectAuthLoadStatus, selectAuthUser } from '../../state/slices/authSli
 import { fetchAllCatalogs, selectCatalogsLoadStatus, selectCatalogsError } from '../../state/slices/catalogsSlice';
 import { BasePageTemplate } from '../../templates/BasePageTemplate';
 import { paths } from '../../routes/paths';
+import { canAccess } from '../../auth/authorization';
 import type { Catalogs, EquipmentCatalogs, UserCatalogs } from '../../types/catalogs';
 import './Profile.scss';
 
@@ -83,6 +84,7 @@ const permissionColumns: TableColumnsType<(typeof permissionRows)[number]> = [
 export const Profile = () => {
   const dispatch = useAppDispatch();
   const user = useAppSelector(selectAuthUser);
+  const canManage = canAccess(user, { permission: 'manage' });
   const authLoadStatus = useAppSelector(selectAuthLoadStatus);
   const catalogs = useAppSelector(state => state.catalogs.data);
   const schools = catalogs.schools;
@@ -103,10 +105,10 @@ export const Profile = () => {
   const [deletingEquipmentId, setDeletingEquipmentId] = useState<number | null>(null);
 
   useEffect(() => {
-    if (user?.role === 'SUPER_USER' && catalogStatus === 'idle') {
+    if (canManage && catalogStatus === 'idle') {
       dispatch(fetchAllCatalogs());
     }
-  }, [catalogStatus, dispatch, user?.role]);
+  }, [canManage, catalogStatus, dispatch]);
 
   const catalogRows = useMemo(
     () =>
@@ -122,7 +124,7 @@ export const Profile = () => {
     return <Spin description="Restoring session..." />;
   }
 
-  if (user?.role !== 'SUPER_USER') {
+  if (!canManage) {
     return <Navigate to={paths.home} replace />;
   }
 
