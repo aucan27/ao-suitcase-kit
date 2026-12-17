@@ -1,51 +1,51 @@
-import { useState } from 'react'
-import { DatePicker, Form, Input, InputNumber, Modal, Select, Steps, Switch } from 'antd'
-import { ArrowLeft, ArrowRight, Check, X } from 'lucide-react'
-import type { Dayjs } from 'dayjs'
-import type { CreateOrderCommand } from '../../../types/order'
-import { FormFieldLabel } from '../../atoms/FormFieldLabel/FormFieldLabel'
-import { ActionButton } from '../../atoms/ActionButton/ActionButton'
-import './NewRequestWizard.scss'
+import { useState } from 'react';
+import { DatePicker, Form, Input, InputNumber, Modal, Select, Steps, Switch } from 'antd';
+import { ArrowLeft, ArrowRight, Check, X } from 'lucide-react';
+import type { Dayjs } from 'dayjs';
+import type { CreateOrderCommand } from '../../../types/order';
+import { FormFieldLabel } from '../../atoms/FormFieldLabel/FormFieldLabel';
+import { ActionButton } from '../../atoms/ActionButton/ActionButton';
+import './NewRequestWizard.scss';
 
 interface NewRequestWizardProps {
-  open: boolean
-  loading: boolean
-  onCancel: () => void
-  onSubmit: (request: CreateOrderCommand) => void
+  open: boolean;
+  loading: boolean;
+  onCancel: () => void;
+  onSubmit: (request: CreateOrderCommand) => void;
 }
 
 interface RequestFormValues {
-  schoolName: string
-  customerAccount?: string
-  billingAccountNo: string
-  isBagged: boolean
-  remoteId?: string
-  laptopNo?: string
-  suitcaseNo?: string
-  posNo?: string
-  scannerNo?: string
-  streetAddress?: string
-  city?: string
-  state?: string
-  zipCode?: string
-  ceremonyDate: Dayjs
-  requiredByDate: Dayjs
-  shippingDate?: Dayjs
-  expectedSuitcaseReturnDate?: Dayjs
-  canShipEarly: boolean
-  onsiteLeadName: string
-  onsiteLeadEmail: string
-  onsiteLeadPhone: string
-  salesRepName: string
-  scannerNeeded: number
-  posNeeded: number
-  rollsNeeded: number
-  onsiteLabelsNeeded: number
-  orderType: string
-  orderKind: string
-  orderPoNumber?: string
-  alphaPack: boolean
-  comments?: string
+  schoolName: string;
+  customerAccount?: string;
+  billingAccountNo: string;
+  isBagged: boolean;
+  remoteId?: string;
+  laptopNo?: string;
+  suitcaseNo?: string;
+  posNo?: string;
+  scannerNo?: string;
+  streetAddress?: string;
+  city?: string;
+  state?: string;
+  zipCode?: string;
+  ceremonyDate: Dayjs;
+  requiredByDate: Dayjs;
+  shippingDate?: Dayjs;
+  expectedSuitcaseReturnDate?: Dayjs;
+  canShipEarly: boolean;
+  onsiteLeadName: string;
+  onsiteLeadEmail: string;
+  onsiteLeadPhone: string;
+  salesRepName: string;
+  scannerNeeded: number;
+  posNeeded: number;
+  rollsNeeded: number;
+  onsiteLabelsNeeded: number;
+  orderType: string;
+  orderKind: string;
+  orderPoNumber?: string;
+  alphaPack: boolean;
+  comments?: string;
 }
 
 const stepFields: (keyof RequestFormValues)[][] = [
@@ -53,39 +53,34 @@ const stepFields: (keyof RequestFormValues)[][] = [
   ['ceremonyDate', 'requiredByDate', 'shippingDate', 'expectedSuitcaseReturnDate', 'canShipEarly'],
   ['onsiteLeadName', 'onsiteLeadEmail', 'onsiteLeadPhone', 'salesRepName'],
   ['scannerNeeded', 'posNeeded', 'rollsNeeded', 'onsiteLabelsNeeded'],
-]
+];
 
 const stepItems = [
   { title: 'School data' },
   { title: 'Celebration data' },
   { title: 'School representative' },
   { title: 'Request data' },
-]
+];
 
-const toApiDate = (value?: Dayjs) => value?.format('YYYY-MM-DDT00:00:00') ?? null
+const toApiDate = (value?: Dayjs) => value?.format('YYYY-MM-DDT00:00:00') ?? null;
 
-export const NewRequestWizard = ({
-  open,
-  loading,
-  onCancel,
-  onSubmit,
-}: NewRequestWizardProps) => {
-  const [currentStep, setCurrentStep] = useState(0)
-  const [form] = Form.useForm<RequestFormValues>()
+export const NewRequestWizard = ({ open, loading, onCancel, onSubmit }: NewRequestWizardProps) => {
+  const [currentStep, setCurrentStep] = useState(0);
+  const [form] = Form.useForm<RequestFormValues>();
 
   const closeWizard = () => {
-    form.resetFields()
-    setCurrentStep(0)
-    onCancel()
-  }
+    form.resetFields();
+    setCurrentStep(0);
+    onCancel();
+  };
 
   const goNext = async () => {
-    await form.validateFields(stepFields[currentStep])
-    setCurrentStep(step => step + 1)
-  }
+    await form.validateFields(stepFields[currentStep]);
+    setCurrentStep(step => step + 1);
+  };
 
   const handleSubmit = async () => {
-    const values = await form.validateFields()
+    const values = await form.validateFields();
     onSubmit({
       submittedByUserId: null,
       processingAgentId: null,
@@ -126,8 +121,8 @@ export const NewRequestWizard = ({
       expectedSuitcaseReturnDate: toApiDate(values.expectedSuitcaseReturnDate),
       canShipEarly: values.canShipEarly,
       comments: values.comments?.trim() || null,
-    })
-  }
+    });
+  };
 
   return (
     <Modal
@@ -194,15 +189,27 @@ export const NewRequestWizard = ({
 
         <div hidden={currentStep !== 1}>
           <div className="new-request-form-row">
-            <Form.Item name="requiredByDate" label={<FormFieldLabel>Required By Date</FormFieldLabel>} rules={[{ required: true, message: 'Required By Date is required' }]}>
+            <Form.Item
+              name="requiredByDate"
+              label={<FormFieldLabel>Required By Date</FormFieldLabel>}
+              rules={[{ required: true, message: 'Required By Date is required' }]}
+            >
               <DatePicker />
             </Form.Item>
-            <Form.Item name="ceremonyDate" label={<FormFieldLabel>Ceremony Date (s)</FormFieldLabel>} rules={[{ required: true, message: 'Ceremony Date is required' }]}>
+            <Form.Item
+              name="ceremonyDate"
+              label={<FormFieldLabel>Ceremony Date (s)</FormFieldLabel>}
+              rules={[{ required: true, message: 'Ceremony Date is required' }]}
+            >
               <DatePicker />
             </Form.Item>
           </div>
           <div className="new-request-form-row">
-            <Form.Item name="shippingDate" label={<FormFieldLabel>Shipping Date</FormFieldLabel>} rules={[{ required: true, message: 'Shipping Date is required' }]}>
+            <Form.Item
+              name="shippingDate"
+              label={<FormFieldLabel>Shipping Date</FormFieldLabel>}
+              rules={[{ required: true, message: 'Shipping Date is required' }]}
+            >
               <DatePicker />
             </Form.Item>
             <Form.Item name="shippingInfo" label={<FormFieldLabel>Shipping Info</FormFieldLabel>}>
@@ -210,7 +217,10 @@ export const NewRequestWizard = ({
             </Form.Item>
           </div>
           <div className="new-request-form-row">
-            <Form.Item name="expectedSuitcaseReturnDate" label={<FormFieldLabel>Expected Suitcase Return Date</FormFieldLabel>}>
+            <Form.Item
+              name="expectedSuitcaseReturnDate"
+              label={<FormFieldLabel>Expected Suitcase Return Date</FormFieldLabel>}
+            >
               <DatePicker />
             </Form.Item>
             <Form.Item name="sharedKits" label={<FormFieldLabel>Shared Kits</FormFieldLabel>} valuePropName="checked">
@@ -220,7 +230,11 @@ export const NewRequestWizard = ({
           <Form.Item name="details" label={<FormFieldLabel>Details</FormFieldLabel>}>
             <Input.TextArea rows={3} />
           </Form.Item>
-          <Form.Item name="canShipEarly" label={<FormFieldLabel>Can ship early</FormFieldLabel>} valuePropName="checked">
+          <Form.Item
+            name="canShipEarly"
+            label={<FormFieldLabel>Can ship early</FormFieldLabel>}
+            valuePropName="checked"
+          >
             <Switch />
           </Form.Item>
         </div>
@@ -313,13 +327,25 @@ export const NewRequestWizard = ({
             </Form.Item>
           </div>
           <div className="new-request-form-row new-request-form-row-three">
-            <Form.Item name="studentListGenerated" label={<FormFieldLabel>Student List Generated</FormFieldLabel>} valuePropName="checked">
+            <Form.Item
+              name="studentListGenerated"
+              label={<FormFieldLabel>Student List Generated</FormFieldLabel>}
+              valuePropName="checked"
+            >
               <Switch />
             </Form.Item>
-            <Form.Item name="studentListUploaded" label={<FormFieldLabel>Student List Uploaded</FormFieldLabel>} valuePropName="checked">
+            <Form.Item
+              name="studentListUploaded"
+              label={<FormFieldLabel>Student List Uploaded</FormFieldLabel>}
+              valuePropName="checked"
+            >
               <Switch />
             </Form.Item>
-            <Form.Item name="setUpCompletionDate" label={<FormFieldLabel>Set Up Completion Date</FormFieldLabel>} rules={[{ required: true, message: 'Set Up Completion Date is required' }]}>
+            <Form.Item
+              name="setUpCompletionDate"
+              label={<FormFieldLabel>Set Up Completion Date</FormFieldLabel>}
+              rules={[{ required: true, message: 'Set Up Completion Date is required' }]}
+            >
               <DatePicker />
             </Form.Item>
           </div>
@@ -334,11 +360,7 @@ export const NewRequestWizard = ({
           Cancel
         </ActionButton>
         {currentStep > 0 && (
-          <ActionButton
-            variant="ghost"
-            icon={<ArrowLeft size={14} />}
-            onClick={() => setCurrentStep(step => step - 1)}
-          >
+          <ActionButton variant="ghost" icon={<ArrowLeft size={14} />} onClick={() => setCurrentStep(step => step - 1)}>
             Back
           </ActionButton>
         )}
@@ -353,5 +375,5 @@ export const NewRequestWizard = ({
         )}
       </div>
     </Modal>
-  )
-}
+  );
+};

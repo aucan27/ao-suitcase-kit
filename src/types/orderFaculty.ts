@@ -1,5 +1,5 @@
-import type { FieldOfStudyResponse, SchoolResponse } from "./catalogs";
-import type { OrderLinePatch } from "./common";
+import type { FieldOfStudyResponse, SchoolResponse } from './catalogs';
+import type { OrderLinePatch } from './common';
 
 //INTERFACES FOR ORDER FACULTY
 export interface DegreeItem {
@@ -50,7 +50,7 @@ export interface OrderFacultyMemberResponse extends OrderFacultyMemberDto {
 // Opciones ya mapeadas para los selects con búsqueda (ver selectFacultyCatalog)
 export interface FacultyMemberCatalog {
   fieldsOfStudy: OptionType[];
-  schools: OptionType[]
+  schools: OptionType[];
 }
 
 export interface OptionType {

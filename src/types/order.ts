@@ -1,4 +1,4 @@
-import type { ApiResponse, PagedResponse } from "./api";
+import type { ApiResponse, PagedResponse } from './api';
 //import type { CreateBulkItems, OrderBulkItemDto, UpdateOrderBulkItemDto } from "./orderBulk";
 //import type { CreateFacultyMember, OrderFacultyMemberDto, UpdateOrderFacultyMemberDto } from "./orderFaculty";
 //import type { CreateGownSpecs, OrderGownSpecDto, UpdateOrderGownSpecDto } from "./orderGownSpec";
@@ -120,7 +120,7 @@ export interface CreateOrderCommand {
   suitcaseNo?: string | null;
   posNo?: string | null;
   scannerNo?: string | null;
-  requestedDeliveryDate?: string | null; 
+  requestedDeliveryDate?: string | null;
   requiredByDate?: string | null;
   distributionDate?: string | null;
   shippingDate?: string | null;
@@ -158,8 +158,8 @@ export interface UpdateOrderCommand {
   alphaPack?: boolean | null;
   orderPoNumber?: string | null;
   requestedDeliveryDate?: string | null;
-  distributionDate?: string | null;    
-  graduationDate?: string | null;       
+  distributionDate?: string | null;
+  graduationDate?: string | null;
   canShipEarly?: boolean | null;
   comments?: string | null;
   //bulkItems?: UpdateOrderBulkItemDto[] | null;

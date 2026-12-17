@@ -1,0 +1,16 @@
+.request-detail-state {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.request-detail-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.request-detail-card {
+  border-color: var(--color-border);
+  background: var(--color-bg-card);
+}

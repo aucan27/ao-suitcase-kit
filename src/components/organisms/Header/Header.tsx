@@ -1,9 +1,9 @@
-import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
-import { Layout } from "antd";
-import { Menu as MenuIcon } from "lucide-react";
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import { Layout } from 'antd';
+import { Menu as MenuIcon } from 'lucide-react';
 import './Header.scss';
-import { useMobile } from "../../../hooks/useMobile";
+import { useMobile } from '../../../hooks/useMobile';
 
 interface HeaderProps {
   logo?: ReactNode;
@@ -21,7 +21,6 @@ export interface HeaderMenuItem {
 
 // Barra superior con el Layout.Header de antd (navy, 64px), igual que el resto de apps de Balfour
 export const Header = ({ logo, desktopMenuItems, loginAction, selectedKeys, onMenuClick }: HeaderProps) => {
-
   const { isMobile } = useMobile();
 
   return (
@@ -29,12 +28,7 @@ export const Header = ({ logo, desktopMenuItems, loginAction, selectedKeys, onMe
       <div className="header-navigation">
         <div className="header-brand">
           {isMobile && onMenuClick && (
-            <button
-              type="button"
-              onClick={onMenuClick}
-              className="mobile-menu-btn"
-              aria-label="Open menu"
-            >
+            <button type="button" onClick={onMenuClick} className="mobile-menu-btn" aria-label="Open menu">
               <MenuIcon size={22} />
             </button>
           )}
@@ -56,9 +50,7 @@ export const Header = ({ logo, desktopMenuItems, loginAction, selectedKeys, onMe
           </nav>
         )}
       </div>
-      {!isMobile && loginAction && (
-        <div className="header-login-action">{loginAction}</div>
-      )}
+      {!isMobile && loginAction && <div className="header-login-action">{loginAction}</div>}
     </Layout.Header>
   );
 };

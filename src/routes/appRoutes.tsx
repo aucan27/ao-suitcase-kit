@@ -1,17 +1,18 @@
-import type { ReactNode } from 'react'
-import { ClipboardList, LayoutDashboard, LogIn, UserCog } from 'lucide-react'
-import { Index } from '../pages/Index/Index'
+import type { ReactNode } from 'react';
+import { ClipboardList, LayoutDashboard, LogIn, UserCog } from 'lucide-react';
+import { Index } from '../pages/Index/Index';
 
-import { Requests } from '../pages/Request/Requests'
-import { Login } from '../pages/Login/Login'
-import { Profile } from '../pages/Profile/Profile'
-import { paths } from './paths'
+import { Requests } from '../pages/Request/Requests';
+import { RequestDetail } from '../pages/Request/RequestDetail';
+import { Login } from '../pages/Login/Login';
+import { Profile } from '../pages/Profile/Profile';
+import { paths } from './paths';
 
 export interface AppRoute {
-  path: string
-  element: ReactNode
+  path: string;
+  element: ReactNode;
   // Si se define, la ruta aparece en el menú lateral
-  menu?: { label: string; icon: ReactNode }
+  menu?: { label: string; icon: ReactNode };
 }
 
 // Registro único de módulos: agregar un módulo = crear su page sobre
@@ -19,6 +20,7 @@ export interface AppRoute {
 export const appRoutes: AppRoute[] = [
   { path: paths.home, element: <Index />, menu: { label: 'Overview', icon: <LayoutDashboard size={14} /> } },
   { path: paths.requests, element: <Requests />, menu: { label: 'Requests', icon: <ClipboardList size={14} /> } },
+  { path: paths.requestDetail(), element: <RequestDetail /> },
   { path: paths.profile, element: <Profile />, menu: { label: 'Profile', icon: <UserCog size={14} /> } },
-  { path: paths.login, element: <Login />, menu: { label: 'Login', icon: <LogIn size={14} /> } }
-]
+  { path: paths.login, element: <Login />, menu: { label: 'Login', icon: <LogIn size={14} /> } },
+];

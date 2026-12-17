@@ -1,19 +1,19 @@
 @use '../../../styles/variables.scss' as var;
 
 .brand-logo {
-    display: inline-flex;
-    align-items: center;
-    flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
 
+  img {
+    display: block;
+    height: 32px;
+    width: auto;
+  }
+
+  @include var.adapted-mobile-content {
     img {
-        display: block;
-        height: 32px;
-        width: auto;
+      height: 30px;
     }
-
-    @include var.adapted-mobile-content {
-        img {
-            height: 30px;
-        }
-    }
+  }
 }

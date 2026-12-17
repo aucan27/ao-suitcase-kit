@@ -6,12 +6,12 @@ import { US_STATES } from './usStates';
 export const GENDERS = { MASCULINE: 'MASCULINE', FEMENINE: 'FEMENINE' } as const;
 
 export const GENDER_OPTIONS = [
-    { value: GENDERS.MASCULINE, label: 'Masculine' },
-    { value: GENDERS.FEMENINE, label: 'Feminine' },
+  { value: GENDERS.MASCULINE, label: 'Masculine' },
+  { value: GENDERS.FEMENINE, label: 'Feminine' },
 ] as const;
 
 export const DEGREE_LEVELS = ['BACHELORS', 'MASTERS', 'DOCTORS'] as const;
-export type DegreeLevel = typeof DEGREE_LEVELS[number];
+export type DegreeLevel = (typeof DEGREE_LEVELS)[number];
 
 // Ids del catálogo /catalogs/bulk-items/item-categories; cada categoría pide campos distintos
 export const ITEM_CATEGORY = { GOWN: 1, TASSEL: 2, HONOR_CORDS: 3 } as const;

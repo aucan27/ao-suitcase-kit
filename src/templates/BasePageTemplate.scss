@@ -1,15 +1,15 @@
 .base-page-template {
+  display: flex;
+  flex-direction: column;
+
+  // Sin tarjeta: los controles van directo sobre el contenedor, como en powers-ui
+  .base-page-toolbar {
+    margin-bottom: 16px;
+  }
+
+  .base-page-content {
     display: flex;
     flex-direction: column;
-
-    // Sin tarjeta: los controles van directo sobre el contenedor, como en powers-ui
-    .base-page-toolbar {
-        margin-bottom: 16px;
-    }
-
-    .base-page-content {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-    }
+    min-width: 0;
+  }
 }

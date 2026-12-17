@@ -1,21 +1,21 @@
-import { useState } from 'react'
-import type { ReactNode } from 'react'
-import type { MenuProps } from 'antd'
-import { Layout, Menu, theme, Drawer } from 'antd'
-import { Header as CustomHeader } from '../components/organisms/Header/Header'
-import type { HeaderMenuItem } from '../components/organisms/Header/Header'
-import { useMobile } from '../hooks/useMobile'
+import { useState } from 'react';
+import type { ReactNode } from 'react';
+import type { MenuProps } from 'antd';
+import { Layout, Menu, theme, Drawer } from 'antd';
+import { Header as CustomHeader } from '../components/organisms/Header/Header';
+import type { HeaderMenuItem } from '../components/organisms/Header/Header';
+import { useMobile } from '../hooks/useMobile';
 
-const { Content, Footer } = Layout
+const { Content, Footer } = Layout;
 
 interface AppShellTemplateProps {
-  logo?: ReactNode
-  menuItems: MenuProps['items']
-  desktopMenuItems?: HeaderMenuItem[]
-  loginAction?: ReactNode
-  selectedKeys?: string[]
-  footer?: ReactNode
-  children: ReactNode
+  logo?: ReactNode;
+  menuItems: MenuProps['items'];
+  desktopMenuItems?: HeaderMenuItem[];
+  loginAction?: ReactNode;
+  selectedKeys?: string[];
+  footer?: ReactNode;
+  children: ReactNode;
 }
 
 // Template: esqueleto de layout reutilizable entre páginas — no conoce
@@ -29,12 +29,12 @@ export const AppShellTemplate = ({
   footer,
   children,
 }: AppShellTemplateProps) => {
-  const { isMobile } = useMobile()
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false)
-  
+  const { isMobile } = useMobile();
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
   const {
     token: { colorBgContainer, borderRadiusLG },
-  } = theme.useToken()
+  } = theme.useToken();
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
@@ -45,7 +45,7 @@ export const AppShellTemplate = ({
         selectedKeys={selectedKeys}
         onMenuClick={() => setIsDrawerOpen(true)}
       />
-      
+
       <Drawer
         open={isDrawerOpen}
         title="Menu"
@@ -53,9 +53,9 @@ export const AppShellTemplate = ({
         onClose={() => setIsDrawerOpen(false)}
         styles={{ body: { padding: 0 } }}
       >
-        <Menu 
-          theme="dark" 
-          mode="inline" 
+        <Menu
+          theme="dark"
+          mode="inline"
           items={menuItems}
           selectedKeys={selectedKeys}
           style={{ height: '100%', borderRight: 0 }}
@@ -65,13 +65,17 @@ export const AppShellTemplate = ({
 
       {/* Misma estructura que powers-ui: contenedor blanco sobre el fondo gris del Layout */}
       <div style={{ padding: isMobile ? '0 10px' : '0 48px' }}>
-        <Layout style={{ padding: isMobile ? '12px 0' : '24px 0', background: colorBgContainer, borderRadius: borderRadiusLG }}>
-          <Content style={{ padding: isMobile ? '0 10px' : '0 24px', minHeight: '80vh' }}>
-            {children}
-          </Content>
+        <Layout
+          style={{
+            padding: isMobile ? '12px 0' : '24px 0',
+            background: colorBgContainer,
+            borderRadius: borderRadiusLG,
+          }}
+        >
+          <Content style={{ padding: isMobile ? '0 10px' : '0 24px', minHeight: '80vh' }}>{children}</Content>
         </Layout>
       </div>
       <Footer style={{ textAlign: 'center' }}>{footer}</Footer>
     </Layout>
-  )
-}
+  );
+};

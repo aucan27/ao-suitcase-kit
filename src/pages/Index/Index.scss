@@ -1,142 +1,144 @@
 @use '../../styles/variables.scss' as var;
 
 .dashboard-filters {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(180px, 1fr)) auto;
-    gap: 12px;
-    margin-bottom: 24px;
-    padding: 16px;
-    border: 1px solid var(--color-border);
-    border-radius: 12px;
-    background: var(--color-bg-card);
-    box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr)) auto;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg-card);
+  box-sizing: border-box;
 
-    @include var.adapted-content-xl {
-        grid-template-columns: repeat(2, minmax(180px, 1fr));
+  @include var.adapted-content-xl {
+    grid-template-columns: repeat(2, minmax(180px, 1fr));
 
-        .ant-btn {
-            justify-self: start;
-        }
+    .ant-btn {
+      justify-self: start;
     }
+  }
 
-    @include var.adapted-mobile-content {
-        grid-template-columns: 1fr;
-        padding: 12px;
+  @include var.adapted-mobile-content {
+    grid-template-columns: 1fr;
+    padding: 12px;
 
-        .ant-btn {
-            width: 100%;
-        }
+    .ant-btn {
+      width: 100%;
     }
+  }
 }
 
 .dashboard-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 
-    @include var.adapted-content-xl {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  @include var.adapted-content-xl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-    @include var.adapted-mobile-content {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
+  @include var.adapted-mobile-content {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
 }
 
 .metric-card {
-    position: relative;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 140px;
+  padding: 24px;
+  overflow: hidden;
+  border: 1px solid rgba(22, 119, 255, 0.16);
+  border-radius: 16px;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  box-sizing: border-box;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: -28px;
+    bottom: -46px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(22, 119, 255, 0.08);
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
+  }
+
+  .metric-card-icon {
     display: flex;
+    flex: 0 0 auto;
     align-items: center;
-    gap: 16px;
-    min-height: 140px;
-    padding: 24px;
-    overflow: hidden;
-    border: 1px solid rgba(22, 119, 255, 0.16);
-    border-radius: 16px;
-    background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-    box-sizing: border-box;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: #1677ff;
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(22, 119, 255, 0.28);
+  }
 
-    &::after {
-        content: '';
-        position: absolute;
-        right: -28px;
-        bottom: -46px;
-        width: 120px;
-        height: 120px;
-        border-radius: 50%;
-        background: rgba(22, 119, 255, 0.08);
-    }
+  .metric-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
 
-    &:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
-    }
+  .metric-card-label {
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+  }
 
-    .metric-card-icon {
-        display: flex;
-        flex: 0 0 auto;
-        align-items: center;
-        justify-content: center;
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-        background: #1677ff;
-        color: #ffffff;
-        box-shadow: 0 8px 18px rgba(22, 119, 255, 0.28);
-    }
-
-    .metric-card-content {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        min-width: 0;
-    }
-
-    .metric-card-label {
-        color: var(--color-text-secondary);
-        font-size: 14px;
-        font-weight: 600;
-    }
-
-    .metric-card-value {
-        color: var(--color-text-primary);
-        font-size: 34px;
-        line-height: 1;
-    }
+  .metric-card-value {
+    color: var(--color-text-primary);
+    font-size: 34px;
+    line-height: 1;
+  }
 }
 
 .metric-card-active .metric-card-icon {
-    background: #16a34a;
-    box-shadow: 0 8px 18px rgba(22, 163, 74, 0.24);
+  background: #16a34a;
+  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.24);
 }
 
 .metric-card-pending .metric-card-icon {
-    background: #d97706;
-    box-shadow: 0 8px 18px rgba(217, 119, 6, 0.24);
+  background: #d97706;
+  box-shadow: 0 8px 18px rgba(217, 119, 6, 0.24);
 }
 
 .metric-card-in-progress .metric-card-icon {
-    background: #7c3aed;
-    box-shadow: 0 8px 18px rgba(124, 58, 237, 0.24);
+  background: #7c3aed;
+  box-shadow: 0 8px 18px rgba(124, 58, 237, 0.24);
 }
 
 .metric-card-delayed .metric-card-icon {
-    background: #dc2626;
-    box-shadow: 0 8px 18px rgba(220, 38, 38, 0.24);
+  background: #dc2626;
+  box-shadow: 0 8px 18px rgba(220, 38, 38, 0.24);
 }
 
 .metric-card-closing-in-two-days .metric-card-icon {
-    background: #0891b2;
-    box-shadow: 0 8px 18px rgba(8, 145, 178, 0.24);
+  background: #0891b2;
+  box-shadow: 0 8px 18px rgba(8, 145, 178, 0.24);
 }
 
 html.dark {
-    .metric-card {
-        border-color: rgba(64, 150, 255, 0.22);
-        background: linear-gradient(135deg, #1f1f1f 0%, #111a2c 100%);
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
-    }
+  .metric-card {
+    border-color: rgba(64, 150, 255, 0.22);
+    background: linear-gradient(135deg, #1f1f1f 0%, #111a2c 100%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+  }
 }

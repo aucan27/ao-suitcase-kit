@@ -2,255 +2,257 @@
 @use '../../../styles/variables.scss' as var;
 
 .login-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
 
-    .login-card {
-        background-color: var(--color-bg-card);
-        padding: var.px-to-vw(40);
-        border-radius: 30px;
-        box-shadow: 0 var.px-to-vw(8) var.px-to-vw(24) var(--shadow-color);
+  .login-card {
+    background-color: var(--color-bg-card);
+    padding: var.px-to-vw(40);
+    border-radius: 30px;
+    box-shadow: 0 var.px-to-vw(8) var.px-to-vw(24) var(--shadow-color);
+
+    @include var.adapted-mobile-content {
+      padding: var.px-to-vw(20, 2);
+    }
+
+    .login-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      text-align: center;
+
+      .brand-logo img {
+        height: 42px;
+      }
+
+      h2 {
+        @include fonts.family-Nova-Bold;
+        font-size: var.px-to-rem(28);
+        color: var(--color-text-primary);
 
         @include var.adapted-mobile-content {
-            padding: var.px-to-vw(20, 2);
+          font-size: var.px-to-rem(24);
+        }
+      }
+
+      p {
+        @include fonts.family-Nova-Regular;
+        font-size: var.px-to-rem(16);
+        color: var(--color-text-secondary);
+
+        @include var.adapted-mobile-content {
+          font-size: var.px-to-rem(15);
+        }
+      }
+    }
+
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: var.px-to-vw(20);
+
+      @include var.adapted-mobile-content {
+        gap: var.px-to-vw(20, 2);
+      }
+
+      .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: var.px-to-vw(6);
+        width: 100%;
+
+        @include var.adapted-mobile-content {
+          gap: var.px-to-vw(6, 2);
         }
 
-        .login-header {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-            text-align: center;
+        label {
+          @include fonts.family-Nova-Semibold;
+          font-size: var.px-to-rem(14);
+          color: var(--color-text-primary);
 
-            .brand-logo img {
-                height: 42px;
-            }
-
-            h2 {
-                @include fonts.family-Nova-Bold;
-                font-size: var.px-to-rem(28);
-                color: var(--color-text-primary);
-
-                @include var.adapted-mobile-content {
-                    font-size: var.px-to-rem(24);
-                }
-            }
-
-            p {
-                @include fonts.family-Nova-Regular;
-                font-size: var.px-to-rem(16);
-                color: var(--color-text-secondary);
-
-                @include var.adapted-mobile-content {
-                    font-size: var.px-to-rem(15);
-                }
-            }
+          @include var.adapted-mobile-content {
+            font-size: var.px-to-rem(14);
+          }
         }
 
-        .login-form {
-            display: flex;
-            flex-direction: column;
-            gap: var.px-to-vw(20);
+        input {
+          @include fonts.family-Nova-Regular;
+          padding: var.px-to-vw(12) var.px-to-vw(16);
+          border: var.px-to-vw(1) solid #000;
+          border-radius: var.px-to-vw(6);
+          font-size: var.px-to-rem(16);
+          color: var(--color-text-primary);
+          background-color: transparent;
+          outline: none;
+          transition:
+            border-color 0.2s,
+            box-shadow 0.2s;
+
+          @include var.adapted-mobile-content {
+            padding: var.px-to-vw(12, 2) var.px-to-vw(16, 2);
+            border-width: var.px-to-vw(1, 2);
+            border-radius: var.px-to-vw(6, 2);
+            font-size: var.px-to-rem(16);
+          }
+
+          &:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 var.px-to-vw(3) rgba(37, 99, 235, 0.1);
 
             @include var.adapted-mobile-content {
-                gap: var.px-to-vw(20, 2);
+              box-shadow: 0 0 0 var.px-to-vw(3, 2) rgba(79, 70, 229, 0.1);
             }
+          }
 
-            .input-group {
-                display: flex;
-                flex-direction: column;
-                gap: var.px-to-vw(6);
-                width: 100%;
+          &:disabled {
+            background-color: var(--color-bg-hover);
+            color: var(--color-text-secondary);
+            cursor: not-allowed;
+          }
 
-                @include var.adapted-mobile-content {
-                    gap: var.px-to-vw(6, 2);
-                }
+          &.error-input {
+            border-color: #ef4444; // Rojo
 
-                label {
-                    @include fonts.family-Nova-Semibold;
-                    font-size: var.px-to-rem(14);
-                    color: var(--color-text-primary);
-
-                    @include var.adapted-mobile-content {
-                        font-size: var.px-to-rem(14);
-                    }
-                }
-
-                input {
-                    @include fonts.family-Nova-Regular;
-                    padding: var.px-to-vw(12) var.px-to-vw(16);
-                    border: var.px-to-vw(1) solid #000;
-                    border-radius: var.px-to-vw(6);
-                    font-size: var.px-to-rem(16);
-                    color: var(--color-text-primary);
-                    background-color: transparent;
-                    outline: none;
-                    transition: border-color 0.2s, box-shadow 0.2s;
-
-                    @include var.adapted-mobile-content {
-                        padding: var.px-to-vw(12, 2) var.px-to-vw(16, 2);
-                        border-width: var.px-to-vw(1, 2);
-                        border-radius: var.px-to-vw(6, 2);
-                        font-size: var.px-to-rem(16);
-                    }
-
-                    &:focus {
-                        border-color: #2563eb;
-                        box-shadow: 0 0 0 var.px-to-vw(3) rgba(37, 99, 235, 0.1);
-
-                        @include var.adapted-mobile-content {
-                            box-shadow: 0 0 0 var.px-to-vw(3, 2) rgba(79, 70, 229, 0.1);
-                        }
-                    }
-
-                    &:disabled {
-                        background-color: var(--color-bg-hover);
-                        color: var(--color-text-secondary);
-                        cursor: not-allowed;
-                    }
-
-                    &.error-input {
-                        border-color: #ef4444; // Rojo
-
-                        &:focus {
-                            box-shadow: 0 0 0 var.px-to-vw(3) rgba(239, 68, 68, 0.1);
-                        }
-                    }
-                }
-
-                .error-message {
-                    @include fonts.family-Nova-Regular;
-                    color: #ef4444; // Rojo
-                    font-size: var.px-to-rem(12);
-                    margin-top: var.px-to-vw(4);
-
-                    @include var.adapted-mobile-content {
-                        font-size: var.px-to-rem(12);
-                        margin-top: var.px-to-vw(4, 2);
-                    }
-                }
+            &:focus {
+              box-shadow: 0 0 0 var.px-to-vw(3) rgba(239, 68, 68, 0.1);
             }
-
-            .form-options {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-
-                .remember-me {
-                    display: flex;
-                    align-items: center;
-                    gap: var.px-to-vw(8);
-                    cursor: pointer;
-                    outline: none;
-                    -webkit-tap-highlight-color: transparent;
-
-                    @include var.adapted-mobile-content {
-                        gap: var.px-to-vw(8, 2);
-                    }
-
-                    span {
-                        @include fonts.family-Nova-Regular;
-                        color: var(--color-text-secondary);
-                        font-size: var.px-to-rem(14);
-
-                        @include var.adapted-mobile-content {
-                            font-size: var.px-to-rem(14);
-                        }
-                    }
-                }
-
-                .forgot-password {
-                    @include fonts.family-Nova-Semibold;
-                    color: var(--color-accent);
-                    font-size: var.px-to-rem(14);
-                    text-decoration: none;
-                    background: none;
-                    border: none;
-                    padding: 0;
-                    cursor: pointer;
-                    transition: color 0.2s;
-                    outline: none;
-                    -webkit-tap-highlight-color: transparent;
-
-                    @include var.adapted-mobile-content {
-                        font-size: var.px-to-rem(14);
-                    }
-
-                    &:hover {
-                        color: var(--color-accent-hover);
-                        text-decoration: underline;
-                    }
-                }
-
-            }
-
-            .login-button {
-                @include fonts.family-Nova-Bold;
-                margin-top: var.px-to-vw(8);
-                background-color: #2563eb;
-                color: var(--color-text-inverse);
-                border: none;
-                border-radius: var.px-to-vw(6);
-                padding: var.px-to-vw(14);
-                font-size: var.px-to-rem(16);
-                cursor: pointer;
-                transition: background-color 0.2s, transform 0.1s;
-
-                @include var.adapted-mobile-content {
-                    margin-top: var.px-to-vw(8, 2);
-                    border-radius: var.px-to-vw(6, 2);
-                    padding: var.px-to-vw(14, 2);
-                    font-size: var.px-to-rem(16);
-                }
-
-                &:hover:not(:disabled) {
-                    background-color: #1d4ed8;
-                }
-
-                &:active:not(:disabled) {
-                    transform: scale(0.98);
-                }
-
-                &:disabled {
-                    opacity: 0.7;
-                    cursor: not-allowed;
-                }
-            }
-
-            .forgot-password-description {
-                margin-bottom: 20px;
-                color: var(--color-text-secondary);
-            }
-
-            .forgot-password-form {
-                display: flex;
-                flex-direction: column;
-                gap: 20px;
-
-                .input-group input {
-                    background-color: #000;
-                    color: #fff;
-                    border-color: #000;
-
-                    &::placeholder {
-                        color: rgba(255, 255, 255, 0.65);
-                    }
-
-                    &:focus {
-                        border-color: #2563eb;
-                    }
-                }
-            }
-
-            .forgot-password-actions {
-                display: flex;
-                justify-content: flex-end;
-                gap: 12px;
-                padding-top: 4px;
-            }
+          }
         }
 
+        .error-message {
+          @include fonts.family-Nova-Regular;
+          color: #ef4444; // Rojo
+          font-size: var.px-to-rem(12);
+          margin-top: var.px-to-vw(4);
+
+          @include var.adapted-mobile-content {
+            font-size: var.px-to-rem(12);
+            margin-top: var.px-to-vw(4, 2);
+          }
+        }
+      }
+
+      .form-options {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        .remember-me {
+          display: flex;
+          align-items: center;
+          gap: var.px-to-vw(8);
+          cursor: pointer;
+          outline: none;
+          -webkit-tap-highlight-color: transparent;
+
+          @include var.adapted-mobile-content {
+            gap: var.px-to-vw(8, 2);
+          }
+
+          span {
+            @include fonts.family-Nova-Regular;
+            color: var(--color-text-secondary);
+            font-size: var.px-to-rem(14);
+
+            @include var.adapted-mobile-content {
+              font-size: var.px-to-rem(14);
+            }
+          }
+        }
+
+        .forgot-password {
+          @include fonts.family-Nova-Semibold;
+          color: var(--color-accent);
+          font-size: var.px-to-rem(14);
+          text-decoration: none;
+          background: none;
+          border: none;
+          padding: 0;
+          cursor: pointer;
+          transition: color 0.2s;
+          outline: none;
+          -webkit-tap-highlight-color: transparent;
+
+          @include var.adapted-mobile-content {
+            font-size: var.px-to-rem(14);
+          }
+
+          &:hover {
+            color: var(--color-accent-hover);
+            text-decoration: underline;
+          }
+        }
+      }
+
+      .login-button {
+        @include fonts.family-Nova-Bold;
+        margin-top: var.px-to-vw(8);
+        background-color: #2563eb;
+        color: var(--color-text-inverse);
+        border: none;
+        border-radius: var.px-to-vw(6);
+        padding: var.px-to-vw(14);
+        font-size: var.px-to-rem(16);
+        cursor: pointer;
+        transition:
+          background-color 0.2s,
+          transform 0.1s;
+
+        @include var.adapted-mobile-content {
+          margin-top: var.px-to-vw(8, 2);
+          border-radius: var.px-to-vw(6, 2);
+          padding: var.px-to-vw(14, 2);
+          font-size: var.px-to-rem(16);
+        }
+
+        &:hover:not(:disabled) {
+          background-color: #1d4ed8;
+        }
+
+        &:active:not(:disabled) {
+          transform: scale(0.98);
+        }
+
+        &:disabled {
+          opacity: 0.7;
+          cursor: not-allowed;
+        }
+      }
+
+      .forgot-password-description {
+        margin-bottom: 20px;
+        color: var(--color-text-secondary);
+      }
+
+      .forgot-password-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        .input-group input {
+          background-color: #000;
+          color: #fff;
+          border-color: #000;
+
+          &::placeholder {
+            color: rgba(255, 255, 255, 0.65);
+          }
+
+          &:focus {
+            border-color: #2563eb;
+          }
+        }
+      }
+
+      .forgot-password-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 12px;
+        padding-top: 4px;
+      }
     }
+  }
 }

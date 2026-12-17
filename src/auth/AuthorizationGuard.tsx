@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react'
-import type { AuthorizationRule, AuthorizationUser } from './authorization'
-import { canAccess } from './authorization'
+import type { ReactNode } from 'react';
+import type { AuthorizationRule, AuthorizationUser } from './authorization';
+import { canAccess } from './authorization';
 
 export interface AuthorizationGuardProps extends AuthorizationRule {
-  user: AuthorizationUser | null
-  children: ReactNode
-  fallback?: ReactNode
+  user: AuthorizationUser | null;
+  children: ReactNode;
+  fallback?: ReactNode;
 }
 
 export const AuthorizationGuard = ({
@@ -14,5 +14,4 @@ export const AuthorizationGuard = ({
   resourceOwnerId,
   children,
   fallback = null,
-}: AuthorizationGuardProps) =>
-  canAccess(user, { permission, resourceOwnerId }) ? children : fallback
+}: AuthorizationGuardProps) => (canAccess(user, { permission, resourceOwnerId }) ? children : fallback);

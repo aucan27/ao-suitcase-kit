@@ -1,10 +1,10 @@
-import { api, unwrapData } from './client'
-import type { ApiResponse } from '../types/api'
-import type { DashboardFilters, DashboardMetricsResponse, OrderKpisResponse } from '../types/dashboard'
+import { api, unwrapData } from './client';
+import type { ApiResponse } from '../types/api';
+import type { DashboardFilters, DashboardMetricsResponse, OrderKpisResponse } from '../types/dashboard';
 
 // El reporte de la API la documenta como /orders/kpis, pero el backend responde 404 en esa ruta
 // (la resuelve como /orders/{id}); se usa la que sí existe.
-const KPIS_PATH = '/orders/kpis-orders'
+const KPIS_PATH = '/request/kpis';
 
 export const dashboardApi = {
   getMetrics: async (filters: DashboardFilters = {}, signal?: AbortSignal): Promise<DashboardMetricsResponse> => {
@@ -13,8 +13,7 @@ export const dashboardApi = {
       signal,
     });
     const kpisData = unwrapData(response.data);
-    const countByStatus = (status: string) =>
-      kpisData?.byStatus?.find(item => item.status === status)?.count ?? 0;
+    const countByStatus = (status: string) => kpisData?.byStatus?.find(item => item.status === status)?.count ?? 0;
 
     return {
       kpis: [
@@ -54,7 +53,7 @@ export const dashboardApi = {
           value: kpisData?.closingInTwoDays ?? countByStatus('CLOSING_IN_TWO_DAYS'),
           icon: 'calendar',
         },
-      ]
-    }
+      ],
+    };
   },
-}
+};

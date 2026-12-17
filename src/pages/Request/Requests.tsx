@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Form, Input, Modal, Popconfirm, Space, Table, message } from 'antd';
 import type { TableColumnsType } from 'antd';
 import { Check, Edit, Plus, Trash2, X } from 'lucide-react';
@@ -8,10 +9,7 @@ import type { CreateOrderCommand, OrderItem } from '../../types/order';
 import { AuthorizationGuard } from '../../auth/AuthorizationGuard';
 import { canAccess } from '../../auth/authorization';
 import { selectAuthUser, selectAuthorizationError, authorizationErrorCleared } from '../../state/slices/authSlice';
-import {
-  selectOrderDeleteStatus,
-  selectOrderUpdateStatus,
-} from '../../state/slices/orderMutationsSlice';
+import { selectOrderDeleteStatus, selectOrderUpdateStatus } from '../../state/slices/orderMutationsSlice';
 import { authorizedMutationRequested } from '../../state/middleware/authorizationMiddleware';
 import { NewRequestWizard } from '../../components/organisms/NewRequestWizard/NewRequestWizard';
 import {
@@ -22,6 +20,7 @@ import {
 } from '../../state/slices/orderSubmissionSlice';
 import { ActionButton } from '../../components/atoms/ActionButton/ActionButton';
 import { FormFieldLabel } from '../../components/atoms/FormFieldLabel/FormFieldLabel';
+import { paths } from '../../routes/paths';
 import './Requests.scss';
 
 const formatDate = (value?: string | null) => {
@@ -83,11 +82,12 @@ const baseColumns: TableColumnsType<OrderItem> = [
     title: 'Status',
     key: 'status',
     render: (_, request) => request.status ?? request.status ?? '-',
-  }
+  },
 ];
 
 export const Requests = () => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const user = useAppSelector(selectAuthUser);
   const authorizationError = useAppSelector(selectAuthorizationError);
   const updateStatus = useAppSelector(selectOrderUpdateStatus);
@@ -114,22 +114,27 @@ export const Requests = () => {
   }, [deleteStatus, refetch, submissionStatus, updateStatus]);
 
   const handleCreateRequest = async (request: CreateOrderCommand) => {
-    const result = await dispatch(authorizedMutationRequested({
-      operation: 'create-order',
-      payload: request,
-    }))
+    const result = await dispatch(
+      authorizedMutationRequested({
+        operation: 'create-order',
+        payload: request,
+      }),
+    );
 
     if (submitRequest.fulfilled.match(result)) {
-      setIsNewRequestOpen(false)
-      dispatch(orderSubmissionReset())
+      setIsNewRequestOpen(false);
+      dispatch(orderSubmissionReset());
     }
-  }
+  };
 
   const columns = useMemo<TableColumnsType<OrderItem>>(() => {
     const actionColumn: TableColumnsType<OrderItem>[number] = {
       title: 'Actions',
       key: 'actions',
       fixed: 'right',
+      onCell: () => ({
+        onClick: event => event.stopPropagation(),
+      }),
       render: (_, request) => {
         const ownerId = request.createdByUserId ?? request.submittedByUserId ?? undefined;
         const canUpdate = canAccess(user, { permission: 'update', resourceOwnerId: ownerId });
@@ -162,11 +167,15 @@ export const Requests = () => {
                 description="This action cannot be undone."
                 okText="Delete"
                 cancelText="Cancel"
-                onConfirm={() => dispatch(authorizedMutationRequested({
-                  operation: 'delete-order',
-                  resourceOwnerId: ownerId,
-                  payload: request.id,
-                }))}
+                onConfirm={() =>
+                  dispatch(
+                    authorizedMutationRequested({
+                      operation: 'delete-order',
+                      resourceOwnerId: ownerId,
+                      payload: request.id,
+                    }),
+                  )
+                }
               >
                 <ActionButton size="small" danger icon={<Trash2 size={14} />}>
                   Delete
@@ -179,32 +188,29 @@ export const Requests = () => {
     };
 
     const ownResourceId = user?.id;
-    return canAccess(user, { permission: 'update', resourceOwnerId: ownResourceId })
-      || canAccess(user, { permission: 'delete', resourceOwnerId: ownResourceId })
+    return canAccess(user, { permission: 'update', resourceOwnerId: ownResourceId }) ||
+      canAccess(user, { permission: 'delete', resourceOwnerId: ownResourceId })
       ? [...baseColumns, actionColumn]
       : baseColumns;
   }, [dispatch, form, user]);
 
-  const handleEdit = (values: {
-    schoolName: string;
-    billingAccountNo?: string;
-    bag?: string;
-    salesRep?: string;
-  }) => {
+  const handleEdit = (values: { schoolName: string; billingAccountNo?: string; bag?: string; salesRep?: string }) => {
     if (!editingRequest) return;
 
     const ownerId = editingRequest.createdByUserId ?? editingRequest.submittedByUserId ?? undefined;
-    dispatch(authorizedMutationRequested({
-      operation: 'update-order',
-      resourceOwnerId: ownerId,
-      payload: {
-        id: editingRequest.id,
-        schoolName: values.schoolName,
-        customerAccount: values.billingAccountNo,
-        orderPoNumber: values.bag,
-        repName: values.salesRep,
-      },
-    }));
+    dispatch(
+      authorizedMutationRequested({
+        operation: 'update-order',
+        resourceOwnerId: ownerId,
+        payload: {
+          id: editingRequest.id,
+          schoolName: values.schoolName,
+          customerAccount: values.billingAccountNo,
+          orderPoNumber: values.bag,
+          repName: values.salesRep,
+        },
+      }),
+    );
     setEditingRequest(null);
   };
 
@@ -232,6 +238,9 @@ export const Requests = () => {
         scroll={{ x: 'max-content' }}
         title={() => 'AO Suitcase Kit'}
         locale={{ emptyText: 'No request generated' }}
+        onRow={record => ({
+          onClick: () => navigate(paths.requestDetail(record.id)),
+        })}
       />
 
       <Modal
@@ -242,12 +251,7 @@ export const Requests = () => {
         confirmLoading={updateStatus === 'loading'}
         destroyOnHidden
         footer={[
-          <ActionButton
-            key="cancel"
-            variant="ghost"
-            icon={<X size={14} />}
-            onClick={() => setEditingRequest(null)}
-          >
+          <ActionButton key="cancel" variant="ghost" icon={<X size={14} />} onClick={() => setEditingRequest(null)}>
             Cancel
           </ActionButton>,
           <ActionButton
@@ -261,7 +265,11 @@ export const Requests = () => {
         ]}
       >
         <Form form={form} layout="vertical" onFinish={handleEdit}>
-          <Form.Item name="schoolName" label={<FormFieldLabel>School Name</FormFieldLabel>} rules={[{ required: true }]}>
+          <Form.Item
+            name="schoolName"
+            label={<FormFieldLabel>School Name</FormFieldLabel>}
+            rules={[{ required: true }]}
+          >
             <Input />
           </Form.Item>
           <Form.Item name="billingAccountNo" label={<FormFieldLabel>Billing Account No.</FormFieldLabel>}>

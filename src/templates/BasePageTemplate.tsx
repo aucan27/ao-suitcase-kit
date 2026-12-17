@@ -1,18 +1,18 @@
-import type { ReactNode } from 'react'
-import { PageHeader } from '../components/molecules/PageHeader/PageHeader'
-import type { BreadcrumbEntry } from '../components/molecules/PageHeader/PageHeader'
-import { ErrorAlert } from '../components/molecules/ErrorAlert/ErrorAlert'
-import './BasePageTemplate.scss'
+import type { ReactNode } from 'react';
+import { PageHeader } from '../components/molecules/PageHeader/PageHeader';
+import type { BreadcrumbEntry } from '../components/molecules/PageHeader/PageHeader';
+import { ErrorAlert } from '../components/molecules/ErrorAlert/ErrorAlert';
+import './BasePageTemplate.scss';
 
 interface BasePageTemplateProps {
-  title: ReactNode
-  subtitle?: ReactNode
-  breadcrumbs?: BreadcrumbEntry[]
-  actions?: ReactNode
-  toolbar?: ReactNode
-  error?: string | null
-  className?: string
-  children: ReactNode
+  title: ReactNode;
+  subtitle?: ReactNode;
+  breadcrumbs?: BreadcrumbEntry[];
+  actions?: ReactNode;
+  toolbar?: ReactNode;
+  error?: string | null;
+  className?: string;
+  children: ReactNode;
 }
 
 // Template base: estructura común de cada page/módulo (encabezado, barra de
@@ -36,4 +36,4 @@ export const BasePageTemplate = ({
 
     <div className="base-page-content">{children}</div>
   </main>
-)
+);

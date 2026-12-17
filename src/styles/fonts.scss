@@ -1,31 +1,31 @@
 @font-face {
-    font-family: "Proxima Nova Bold";
-    src: url("/fonts/proxima-nova-bold.otf") format("opentype");
+  font-family: 'Proxima Nova Bold';
+  src: url('/fonts/proxima-nova-bold.otf') format('opentype');
 }
 
 @font-face {
-    font-family: "Proxima Nova Semibold";
-    src: url("/fonts/proxima-nova-semibold.otf") format("opentype");
+  font-family: 'Proxima Nova Semibold';
+  src: url('/fonts/proxima-nova-semibold.otf') format('opentype');
 }
 
 @font-face {
-    font-family: "Proxima Nova Regular";
-    src: url("/fonts/proxima-nova-regular.otf") format("opentype");
+  font-family: 'Proxima Nova Regular';
+  src: url('/fonts/proxima-nova-regular.otf') format('opentype');
 }
 
 // Los mixins usan la fuente del sistema (la de antd, igual que powers-ui) para
 // homogenizar el diseño. Para volver a Proxima Nova basta con cambiar estos tres.
 @mixin family-Nova-Bold {
-    font-family: var(--font-sans);
-    font-weight: 600;
+  font-family: var(--font-sans);
+  font-weight: 600;
 }
 
 @mixin family-Nova-Semibold {
-    font-family: var(--font-sans);
-    font-weight: 600;
+  font-family: var(--font-sans);
+  font-weight: 600;
 }
 
 @mixin family-Nova-Regular {
-    font-family: var(--font-sans);
-    font-weight: 400;
+  font-family: var(--font-sans);
+  font-weight: 400;
 }
