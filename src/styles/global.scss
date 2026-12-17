@@ -73,3 +73,14 @@ body {
     color 0.3s ease;
   box-sizing: border-box;
 }
+
+#root {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  text-align: left;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}

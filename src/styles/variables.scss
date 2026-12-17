@@ -1,6 +1,6 @@
 @use 'sass:math';
 
-@mixin apadted-content {
+@mixin adapted-content {
   @media (max-width: 1700px) {
     @content;
   }
